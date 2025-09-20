@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores para la mas hermosa 🌻</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #0d0d0d 70%, #000000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    /* Texto luminoso */
+    h1 {
+      font-size: 2.5rem;
+      color: #ffff66;
+      text-shadow: 0 0 10px #ffff66, 0 0 20px #ffff33, 0 0 40px #ffcc00;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.8rem;
+      color: #ffdd33;
+      text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffaa00, 0 0 40px #ff8800;
+      margin-bottom: 20px;
+    }
+
+    /* Estrellas brillantes */
+    .estrella {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: yellow;
+      border-radius: 50%;
+      animation: brillar 2s infinite alternate;
+    }
+    @keyframes brillar {
+      from { opacity: 0.2; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Ramo de girasoles */
+    .ramo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 400px;
+      position: relative;
+    }
+
+    .flor {
+      position: relative;
+      margin: 10px;
+      width: 100px;
+      height: 100px;
+    }
+
+    .petalo {
+      position: absolute;
+      width: 40px;
+      height: 80px;
+      background: #ffeb3b;
+      border-radius: 50% 50% 50% 50%;
+      top: 10px;
+      left: 30px;
+      transform-origin: 20px 70px;
+      opacity: 0;
+      animation: aparecer 1s forwards;
+    }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Centro del girasol */
+    .centro {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #3e2c1c 20%, #1c0f07 90%);
+      border-radius: 50%;
+      top: 25px;
+      left: 25px;
+      z-index: 2;
+    }
+
+    /* Tallo */
+    .tallo {
+      position: absolute;
+      width: 10px;
+      height: 120px;
+      background: green;
+      top: 80px;
+      left: 45px;
+      border-radius: 5px;
+      z-index: -1;
+    }
+
+    /* Hojas */
+    .hoja {
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      background: linear-gradient(to right, #2e8b57, #006400);
+      border-radius: 50%;
+      top: 130px;
+    }
+    .hoja.izq { left: 5px; transform: rotate(-30deg); }
+    .hoja.der { right: 5px; transform: rotate(30deg); }
+
+    /* Reproductor */
+    .player {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 Con mucho cariño 🌟</h1>
+  <h2>Para Ti 🌻</h2>
+
+  <div class="ramo" id="ramo"></div>
+
+  <div class="player">
+    <audio controls autoplay loop>
+      <source src="Floricienta — Flores Amarillas [Letra].mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
+
+  <script>
+    // Estrellas aleatorias
+    for (let i = 0; i < 40; i++) {
+      const estrella = document.createElement("div");
+      estrella.classList.add("estrella");
+      estrella.style.left = Math.random() * window.innerWidth + "px";
+      estrella.style.top = Math.random() * window.innerHeight + "px";
+      estrella.style.animationDelay = Math.random() * 2 + "s";
+      document.body.appendChild(estrella);
+    }
+
+    // Crear girasoles
+    const ramo = document.getElementById("ramo");
+
+    function crearFlor(delay) {
+      const flor = document.createElement("div");
+      flor.classList.add("flor");
+
+      // pétalos
+      const totalPetalos = 12;
+      for (let i = 0; i < totalPetalos; i++) {
+        const petal = document.createElement("div");
+        petal.classList.add("petalo");
+        petal.style.transform = `rotate(${(360 / totalPetalos) * i}deg) translate(0px)`;
+        petal.style.animationDelay = `${delay + i * 1}s`;
+        flor.appendChild(petal);
+      }
+
+      // centro
+      const centro = document.createElement("div");
+      centro.classList.add("centro");
+      centro.style.animationDelay = `${delay + 3}s`;
+      flor.appendChild(centro);
+
+      // tallo
+      const tallo = document.createElement("div");
+      tallo.classList.add("tallo");
+      flor.appendChild(tallo);
+
+      // hojas
+      const hoja1 = document.createElement("div");
+      hoja1.classList.add("hoja", "izq");
+      flor.appendChild(hoja1);
+
+      const hoja2 = document.createElement("div");
+      hoja2.classList.add("hoja", "der");
+      flor.appendChild(hoja2);
+
+      ramo.appendChild(flor);
+    }
+
+    // Generar varias flores en el ramo
+    let delay = 0;
+    for (let i = 0; i < 7; i++) {
+      crearFlor(delay);
+      delay += 1.5;
+    }
+  </script>
+</body>
+</html>
